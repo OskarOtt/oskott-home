@@ -1,0 +1,109 @@
+.scoreboard-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  background: var(--blue, #4272ff);
+}
+
+.scoreboard-page .scoreboard__title {
+  max-width: 640px;
+  margin: 0 auto 16px;
+  padding-right: 0;
+  color: #fff;
+}
+
+.scoreboard__logo {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  height: 130px;
+  width: auto;
+}
+
+@media (max-width: 1000px) {
+  .scoreboard__logo {
+    height: 80px;
+    right: 16px;
+  }
+
+  .scoreboard-page .scoreboard__title {
+    padding-right: 0;
+    margin-top: 90px;
+  }
+}
+
+.scoreboard {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 32px;
+  color: #111;
+  background: #fff;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.scoreboard__section {
+  margin-bottom: 28px;
+}
+
+.scoreboard__section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.scoreboard__ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scoreboard__rank {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 1.1rem;
+}
+
+.scoreboard__rank.is-leader {
+  background: #fff4c2;
+  font-weight: 700;
+}
+
+.scoreboard__teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.scoreboard__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.scoreboard__input {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scoreboard__row .scoreboard__input {
+  width: 50%;
+}
+
+.scoreboard__reset {
+  font: inherit;
+  padding: 10px 16px;
+  border: 1px solid #c33;
+  color: #c33;
+  background: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}

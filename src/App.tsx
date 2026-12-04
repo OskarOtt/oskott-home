@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Projects from './pages/Projects'
 import FlinkPrivacyPolicy from './pages/FlinkPrivacyPolicy'
+import Scoreboard from './pages/Scoreboard'
 import type { Section } from './types'
 
 const BLUE = { r: 0x42, g: 0x72, b: 0xff }
@@ -16,6 +17,7 @@ function lerp(a: number, b: number, t: number) {
 // Hidden pages reachable only via direct link, not linked from the nav/sitemap.
 const HIDDEN_ROUTES: Record<string, ComponentType> = {
   '/flink/privacypolicy': FlinkPrivacyPolicy,
+  '/scoreboard-x7k2': Scoreboard,
 }
 
 function App() {
