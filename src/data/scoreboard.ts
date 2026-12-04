@@ -10,18 +10,22 @@ export interface PlacementGame {
 }
 
 export const PLACEMENT_GAMES: PlacementGame[] = [
-  { id: 'music', label: 'Music quiz', points: [10, 6, 3] },
+  { id: 'music', label: 'Music quiz', points: [8, 4, 2] },
   { id: 'oreo', label: 'Oreo cookie game', points: [3, 2, 1] },
-  { id: 'nintendo', label: 'Nintendo games', points: [1] },
+  { id: 'beer', label: 'Beer can game', points: [3, 2, 1] },
+  { id: 'quiz', label: 'Small quiz sheet', points: [3, 2, 1] },
+  { id: 'kahoot', label: 'Kahoot', points: [3, 2, 1] },
 ]
 
-export const QUIZ_LABEL = 'Small quiz sheet'
+export const NINTENDO_LABEL = 'Nintendo games'
+export const NINTENDO_POINTS = 1
 
 export interface ScoreboardState {
   names: string[]
   // placements[gameId][place index] = team index, or null when unassigned
   placements: Record<string, (number | null)[]>
-  quiz: number[]
+  // nintendo[team] = true if someone from the table participated
+  nintendo: boolean[]
 }
 
 export function createInitialState(): ScoreboardState {
@@ -30,12 +34,14 @@ export function createInitialState(): ScoreboardState {
     placements: Object.fromEntries(
       PLACEMENT_GAMES.map((g) => [g.id, g.points.map(() => null)]),
     ),
-    quiz: Array.from({ length: TEAM_COUNT }, () => 0),
+    nintendo: Array.from({ length: TEAM_COUNT }, () => false),
   }
 }
 
 export function computeTotals(state: ScoreboardState): number[] {
-  const totals = state.quiz.map((q) => (Number.isFinite(q) ? q : 0))
+  const totals = Array.from({ length: TEAM_COUNT }, (_, t) =>
+    state.nintendo[t] === true ? NINTENDO_POINTS : 0,
+  )
   for (const game of PLACEMENT_GAMES) {
     game.points.forEach((pts, place) => {
       const team = state.placements[game.id]?.[place]

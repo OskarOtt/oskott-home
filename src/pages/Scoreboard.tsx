@@ -3,7 +3,8 @@ import '../styles/scoreboard.css'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import {
   PLACEMENT_GAMES,
-  QUIZ_LABEL,
+  NINTENDO_LABEL,
+  NINTENDO_POINTS,
   STORAGE_KEY,
   TEAM_COUNT,
   computeTotals,
@@ -18,9 +19,7 @@ function normalize(s: ScoreboardState): ScoreboardState {
   const base = createInitialState()
   return {
     names: base.names.map((d, i) => s.names?.[i] ?? d),
-    quiz: base.quiz.map((d, i) =>
-      typeof s.quiz?.[i] === 'number' ? s.quiz[i] : d,
-    ),
+    nintendo: base.nintendo.map((d, i) => s.nintendo?.[i] ?? d),
     placements: Object.fromEntries(
       PLACEMENT_GAMES.map((g) => [
         g.id,
@@ -58,14 +57,6 @@ function Scoreboard() {
   const setName = (team: number, name: string) =>
     setState({ ...state, names: state.names.map((n, i) => (i === team ? name : n)) })
 
-  const setQuiz = (team: number, value: string) => {
-    const num = value === '' ? 0 : Number(value)
-    setState({
-      ...state,
-      quiz: state.quiz.map((q, i) => (i === team ? (Number.isFinite(num) ? num : 0) : q)),
-    })
-  }
-
   const setPlacement = (gameId: string, place: number, value: string) => {
     const team = value === '' ? null : Number(value)
     const next = state.placements[gameId].map((t, p) => {
@@ -75,6 +66,12 @@ function Scoreboard() {
     })
     setState({ ...state, placements: { ...state.placements, [gameId]: next } })
   }
+
+  const setNintendo = (team: number, checked: boolean) =>
+    setState({
+      ...state,
+      nintendo: state.nintendo.map((v, i) => (i === team ? checked : v)),
+    })
 
   const reset = () => {
     if (window.confirm('Reset all scores and team names?')) {
@@ -148,16 +145,17 @@ function Scoreboard() {
       ))}
 
       <section className="scoreboard__section">
-        <h2>{QUIZ_LABEL}</h2>
+        <h2>
+          {NINTENDO_LABEL} ({NINTENDO_POINTS} pt for participating)
+        </h2>
         {state.names.map((name, team) => (
           <label key={team} className="scoreboard__row">
             <span>{name}</span>
             <input
-              className="scoreboard__input"
-              type="number"
-              inputMode="decimal"
-              value={state.quiz[team]}
-              onChange={(e) => setQuiz(team, e.target.value)}
+              type="checkbox"
+              className="scoreboard__checkbox"
+              checked={state.nintendo[team]}
+              onChange={(e) => setNintendo(team, e.target.checked)}
             />
           </label>
         ))}
