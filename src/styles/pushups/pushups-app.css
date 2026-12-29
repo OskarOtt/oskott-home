@@ -1,0 +1,20 @@
+.pushups-app {
+  min-height: 100vh;
+  background: #0f1115;
+  color: #f4f5f7;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+.pushups-app__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-size: 1rem;
+  color: #b3b8c2;
+}
