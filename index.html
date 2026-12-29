@@ -57,6 +57,14 @@
       })(window.location)
     </script>
     <div id="root"></div>
+    <script>
+      // Restore the deep-linked path saved by 404.html (see public/404.html).
+      const redirectPath = sessionStorage.getItem('redirectPath')
+      if (redirectPath) {
+        sessionStorage.removeItem('redirectPath')
+        history.replaceState(null, '', redirectPath)
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
