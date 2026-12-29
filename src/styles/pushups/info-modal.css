@@ -1,0 +1,56 @@
+.info-modal__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.info-modal {
+  background: #1b1e26;
+  border: 1px solid #3a3f4b;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  max-width: 24rem;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.info-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-modal__title {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.info-modal__close {
+  background: transparent;
+  border: none;
+  color: #b3b8c2;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.info-modal__steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  color: #d6d9e0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
