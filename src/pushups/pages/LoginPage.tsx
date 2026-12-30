@@ -26,7 +26,7 @@ function LoginPage() {
   return (
     <div className="pushups-auth">
       <h1 className="pushups-auth__title">365 Pushups Challenge</h1>
-      <p className="pushups-auth__subtitle">One pushup on Jan 1st. 365 on Dec 31st.</p>
+      <p className="pushups-auth__subtitle">Starts January 1st, 2027. One pushup on day one, 365 on Dec 31st.</p>
 
       <form className="pushups-auth__form" onSubmit={handleSubmit}>
         <label className="pushups-auth__field">

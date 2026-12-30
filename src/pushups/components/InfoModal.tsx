@@ -33,7 +33,7 @@ function InfoModal({ onClose }: InfoModalProps) {
         </div>
 
         <ol className="info-modal__steps">
-          <li>The challenge runs for the whole year: 1 pushup on Jan 1st, growing by 1 each day, up to 365 on Dec 31st.</li>
+          <li>The challenge starts on January 1st, 2027, and runs for the whole year: 1 pushup on day one, growing by 1 each day, up to 365 on Dec 31st.</li>
           <li>Each day has a target shown on your dashboard — that's how many pushups you need to do today.</li>
           <li>Do your pushups, then enter the amount and hit Submit to log it.</li>
           <li>Hit the daily target to mark the day as completed.</li>

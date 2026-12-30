@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import * as api from '../api'
-import { formatDisplayDate, todayLocalDateString } from '../dateUtils'
+import { formatDisplayDate, isChallengeStarted, todayLocalDateString } from '../dateUtils'
 import '../../styles/pushups/today-panel.css'
 
 type TodayPanelProps = {
@@ -8,6 +8,7 @@ type TodayPanelProps = {
 }
 
 function TodayPanel({ onSubmitted }: TodayPanelProps) {
+  const started = isChallengeStarted()
   const [target, setTarget] = useState<number | null>(null)
   const [loggedAmount, setLoggedAmount] = useState(0)
   const [inputValue, setInputValue] = useState('')
@@ -31,6 +32,16 @@ function TodayPanel({ onSubmitted }: TodayPanelProps) {
       cancelled = true
     }
   }, [])
+
+  if (!started) {
+    return (
+      <section className="today-panel">
+        <p className="today-panel__status today-panel__status--info">
+          The 365 Pushups Challenge starts on January 1st, 2027. Come back then to log your first pushup!
+        </p>
+      </section>
+    )
+  }
 
   if (target === null) {
     return (

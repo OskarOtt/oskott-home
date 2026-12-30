@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { AuthProvider } from './AuthProvider'
 import { useAuth } from './useAuth'
@@ -54,6 +55,17 @@ function PushupsRoutes() {
 }
 
 function PushupsApp() {
+  // The portfolio's body background is blue; override it to match the
+  // Pushups dark theme so mobile overscroll/rubber-band areas (top and
+  // bottom of the screen) don't flash blue while on this page.
+  useEffect(() => {
+    const previousBackground = document.body.style.backgroundColor
+    document.body.style.backgroundColor = '#0f1115'
+    return () => {
+      document.body.style.backgroundColor = previousBackground
+    }
+  }, [])
+
   return (
     <div className="pushups-app">
       <AuthProvider>

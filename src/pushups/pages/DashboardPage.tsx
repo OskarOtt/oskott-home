@@ -21,7 +21,7 @@ function DashboardPage() {
             onClick={() => setIsInfoOpen(true)}
             aria-label="About the challenge"
           >
-            i
+            info
           </button>
           <button type="button" className="dashboard__logout" onClick={logout}>
             Log out

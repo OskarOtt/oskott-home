@@ -61,3 +61,7 @@
   color: #ff6b6b;
   font-size: 0.9rem;
 }
+
+.today-panel__status--info {
+  color: #b3b8c2;
+}

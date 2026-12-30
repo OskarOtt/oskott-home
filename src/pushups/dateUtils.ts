@@ -10,6 +10,14 @@ export function todayLocalDateString(): string {
   return toLocalDateString(new Date())
 }
 
+/** The challenge's first day. ISO date strings compare correctly lexicographically. */
+export const CHALLENGE_START_DATE = '2027-01-01'
+
+/** Whether the challenge has started, i.e. today's local date is on or after {@link CHALLENGE_START_DATE}. */
+export function isChallengeStarted(): boolean {
+  return todayLocalDateString() >= CHALLENGE_START_DATE
+}
+
 export function formatDisplayDate(isoDate: string): string {
   const [year, month, day] = isoDate.split('-').map(Number)
   const date = new Date(year, month - 1, day)
