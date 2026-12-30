@@ -5,9 +5,10 @@ import '../../styles/pushups/today-panel.css'
 
 type TodayPanelProps = {
   onSubmitted?: () => void
+  refreshKey?: number
 }
 
-function TodayPanel({ onSubmitted }: TodayPanelProps) {
+function TodayPanel({ onSubmitted, refreshKey }: TodayPanelProps) {
   const started = isChallengeStarted()
   const [target, setTarget] = useState<number | null>(null)
   const [loggedAmount, setLoggedAmount] = useState(0)
@@ -31,7 +32,7 @@ function TodayPanel({ onSubmitted }: TodayPanelProps) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [refreshKey])
 
   if (started && target === null) {
     return (

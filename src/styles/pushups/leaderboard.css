@@ -4,9 +4,52 @@
   gap: 0.75rem;
 }
 
+.leaderboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .leaderboard__title {
   font-size: 1.1rem;
   margin: 0;
+}
+
+.leaderboard__refresh {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #3a3f4b;
+  background: transparent;
+  color: #b3b8c2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.leaderboard__refresh:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.leaderboard__refresh-icon {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.leaderboard__refresh-icon--spinning {
+  animation: leaderboard-refresh-spin 0.6s linear infinite;
+}
+
+@keyframes leaderboard-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .leaderboard__table {

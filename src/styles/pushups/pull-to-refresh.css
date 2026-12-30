@@ -1,0 +1,44 @@
+.pull-to-refresh {
+  position: relative;
+}
+
+.pull-to-refresh__indicator {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  transition: height 0.15s ease-out;
+}
+
+.pull-to-refresh__indicator--active {
+  transition: none;
+}
+
+.pull-to-refresh__spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid #3a3f4b;
+  border-top-color: #3ddc84;
+  flex-shrink: 0;
+}
+
+.pull-to-refresh__spinner--spinning {
+  animation: pull-to-refresh-spin 0.6s linear infinite;
+}
+
+.pull-to-refresh__label {
+  font-size: 0.8rem;
+  color: #b3b8c2;
+  white-space: nowrap;
+}
+
+@keyframes pull-to-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

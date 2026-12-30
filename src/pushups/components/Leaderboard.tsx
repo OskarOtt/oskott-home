@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import * as api from '../api'
 import type { LeaderboardEntryDto } from '../api'
@@ -11,11 +11,25 @@ type LeaderboardProps = {
 function Leaderboard({ refreshKey }: LeaderboardProps) {
   const [entries, setEntries] = useState<LeaderboardEntryDto[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [isRefreshing, setIsRefreshing] = useState(false)
   const navigate = useNavigate()
 
   const goToUser = (username: string) => {
     navigate(`/pushups/users/${encodeURIComponent(username)}`)
   }
+
+  const handleManualRefresh = useCallback(async () => {
+    setIsRefreshing(true)
+    setError(null)
+    try {
+      const result = await api.getLeaderboard()
+      setEntries(result)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load leaderboard')
+    } finally {
+      setIsRefreshing(false)
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -34,7 +48,23 @@ function Leaderboard({ refreshKey }: LeaderboardProps) {
 
   return (
     <section className="leaderboard">
-      <h2 className="leaderboard__title">Leaderboard</h2>
+      <div className="leaderboard__header">
+        <h2 className="leaderboard__title">Leaderboard</h2>
+        <button
+          type="button"
+          className="leaderboard__refresh"
+          onClick={() => void handleManualRefresh()}
+          disabled={isRefreshing}
+          aria-label="Refresh leaderboard"
+        >
+          <span
+            className={`leaderboard__refresh-icon${isRefreshing ? ' leaderboard__refresh-icon--spinning' : ''}`}
+            aria-hidden="true"
+          >
+            ⟳
+          </span>
+        </button>
+      </div>
 
       {error && (
         <p className="leaderboard__error" role="alert">
