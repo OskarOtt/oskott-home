@@ -1,11 +1,39 @@
 .today-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
+  position: relative;
   padding: 1.1rem;
   border-radius: 0.9rem;
   background: #1a1d24;
   border: 1px solid #2a2e37;
+}
+
+.today-panel__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.today-panel--locked .today-panel__content {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.today-panel__lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  background: rgba(15, 17, 21, 0.72);
+  border-radius: 0.9rem;
+}
+
+.today-panel__lock-message {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f4f5f7;
 }
 
 .today-panel__date {
@@ -60,8 +88,4 @@
   margin: 0;
   color: #ff6b6b;
   font-size: 0.9rem;
-}
-
-.today-panel__status--info {
-  color: #b3b8c2;
 }

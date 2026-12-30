@@ -33,17 +33,7 @@ function TodayPanel({ onSubmitted }: TodayPanelProps) {
     }
   }, [])
 
-  if (!started) {
-    return (
-      <section className="today-panel">
-        <p className="today-panel__status today-panel__status--info">
-          The 365 Pushups Challenge starts on January 1st, 2027. Come back then to log your first pushup!
-        </p>
-      </section>
-    )
-  }
-
-  if (target === null) {
+  if (started && target === null) {
     return (
       <section className="today-panel" aria-busy="true">
         <p className="today-panel__status">Loading today…</p>
@@ -72,36 +62,56 @@ function TodayPanel({ onSubmitted }: TodayPanelProps) {
     }
   }
 
+  const displayTarget = target ?? 0
+
   return (
-    <section className="today-panel">
-      <p className="today-panel__date">{formatDisplayDate(todayLocalDateString())}</p>
+    <section className={`today-panel${started ? '' : ' today-panel--locked'}`}>
+      <div className="today-panel__content" aria-hidden={!started}>
+        <p className="today-panel__date">{formatDisplayDate(todayLocalDateString())}</p>
 
-      <p className="today-panel__target">
-        Today's target: <strong>{target}</strong> pushup{target === 1 ? '' : 's'}
-      </p>
-
-      <input
-        type="number"
-        inputMode="numeric"
-        min={0}
-        className="today-panel__amount-input"
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-        aria-label="Pushups done today"
-      />
-
-      <button type="button" className="today-panel__submit" disabled={isSaving} onClick={() => void handleSubmit()}>
-        Submit
-      </button>
-
-      <p className="today-panel__current">
-        Logged today: <strong>{loggedAmount}</strong>
-      </p>
-
-      {error && (
-        <p className="today-panel__error" role="alert">
-          {error}
+        <p className="today-panel__target">
+          Today's target: <strong>{displayTarget}</strong> pushup{displayTarget === 1 ? '' : 's'}
         </p>
+
+        <input
+          type="number"
+          inputMode="numeric"
+          min={0}
+          className="today-panel__amount-input"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          aria-label="Pushups done today"
+          disabled={!started}
+          tabIndex={started ? 0 : -1}
+        />
+
+        <button
+          type="button"
+          className="today-panel__submit"
+          disabled={isSaving || !started}
+          tabIndex={started ? 0 : -1}
+          onClick={() => void handleSubmit()}
+        >
+          Submit
+        </button>
+
+        <p className="today-panel__current">
+          Logged today: <strong>{loggedAmount}</strong>
+        </p>
+
+        {error && (
+          <p className="today-panel__error" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+
+      {!started && (
+        <div className="today-panel__lock-overlay">
+          <p className="today-panel__lock-message">
+            The 365 Pushups Challenge starts on January 1st, 2027. Come back then to log your first pushup!
+          </p>
+        </div>
       )}
     </section>
   )
