@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import * as api from './api'
-import { getTokens, subscribe, type StoredUser } from './tokenStore'
+import { getTokens, subscribe, setTokens, type StoredUser } from './tokenStore'
 import { AuthContext, type AuthContextValue } from './authContext'
 
 // Refresh this many ms before the access token's known expiry so a request
@@ -62,6 +62,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     logout() {
       api.logout()
+    },
+    async updateDisplayName(displayName) {
+      const updatedUser = await api.updateDisplayName(displayName)
+      const tokens = getTokens()
+      if (tokens) setTokens({ ...tokens, user: updatedUser })
     },
   }
 

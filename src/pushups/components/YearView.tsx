@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import type { EntryDto } from '../api'
 import { formatDisplayDate, toLocalDateString, todayLocalDateString } from '../dateUtils'
 import '../../styles/pushups/year-view.css'
@@ -65,53 +65,14 @@ function buildYearCells(year: number, entriesByDate: Map<string, EntryDto>, toda
 
 type YearViewProps = {
   entries: EntryDto[]
-  editable: boolean
-  onEdit: (date: string, amount: number) => Promise<void>
 }
 
-function YearView({ entries, editable, onEdit }: YearViewProps) {
+function YearView({ entries }: YearViewProps) {
   const year = new Date().getFullYear()
   const today = todayLocalDateString()
 
   const entriesByDate = useMemo(() => new Map(entries.map((entry) => [entry.date, entry])), [entries])
   const cells = useMemo(() => buildYearCells(year, entriesByDate, today), [year, entriesByDate, today])
-
-  const [editingDate, setEditingDate] = useState<string | null>(null)
-  const [inputValue, setInputValue] = useState('')
-  const [isSaving, setIsSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  function openEditor(cell: DayCell) {
-    if (!editable || !cell.inYear || cell.isFuture) return
-    setEditingDate(cell.dateStr)
-    setInputValue(String(cell.amount))
-    setError(null)
-  }
-
-  function closeEditor() {
-    setEditingDate(null)
-    setError(null)
-  }
-
-  async function handleSubmit() {
-    if (!editingDate) return
-    const parsed = Number(inputValue)
-    if (!Number.isFinite(parsed) || parsed < 0) {
-      setError('Enter a valid, non-negative amount')
-      return
-    }
-
-    setIsSaving(true)
-    setError(null)
-    try {
-      await onEdit(editingDate, parsed)
-      setEditingDate(null)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save')
-    } finally {
-      setIsSaving(false)
-    }
-  }
 
   return (
     <section className="year-view">
@@ -130,69 +91,20 @@ function YearView({ entries, editable, onEdit }: YearViewProps) {
               return <div key={cell.dateStr} className="year-view__cell year-view__cell--padding" aria-hidden="true" />
             }
 
-            const interactive = editable && !cell.isFuture
             const classNames = [
               'year-view__cell',
               `year-view__cell--${cell.status}`,
               cell.isFuture ? 'year-view__cell--future' : '',
-              interactive ? 'year-view__cell--interactive' : '',
             ]
               .filter(Boolean)
               .join(' ')
 
             const title = `${formatDisplayDate(cell.dateStr)}: ${cell.amount} pushup${cell.amount === 1 ? '' : 's'}`
 
-            return (
-              <button
-                key={cell.dateStr}
-                type="button"
-                className={classNames}
-                title={title}
-                aria-label={title}
-                disabled={!interactive}
-                onClick={() => openEditor(cell)}
-              />
-            )
+            return <div key={cell.dateStr} className={classNames} title={title} aria-label={title} role="img" />
           })}
         </div>
       </div>
-
-      {editingDate && (
-        <div className="year-view__editor">
-          <p className="year-view__editor-title">Editing {formatDisplayDate(editingDate)}</p>
-          <div className="year-view__editor-row">
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              className="year-view__editor-input"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') closeEditor()
-              }}
-              aria-label={`Pushups done on ${formatDisplayDate(editingDate)}`}
-              autoFocus
-            />
-            <button
-              type="button"
-              className="year-view__editor-submit"
-              disabled={isSaving}
-              onClick={() => void handleSubmit()}
-            >
-              Submit
-            </button>
-            <button type="button" className="year-view__editor-cancel" disabled={isSaving} onClick={closeEditor}>
-              Cancel
-            </button>
-          </div>
-          {error && (
-            <p className="year-view__editor-error" role="alert">
-              {error}
-            </p>
-          )}
-        </div>
-      )}
     </section>
   )
 }

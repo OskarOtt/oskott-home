@@ -146,6 +146,13 @@ export function accessTokenExpiresAt(): number | null {
   return tokens ? decodeExpiry(tokens.accessToken) : null
 }
 
+export function updateDisplayName(displayName: string): Promise<StoredUser> {
+  return authRequest<MeDto>('/me', { method: 'PATCH', body: { displayName } }).then((me) => ({
+    username: me.username,
+    displayName: me.displayName,
+  }))
+}
+
 export function getToday(): Promise<EntryDto> {
   return authRequest<EntryDto>('/pushups/today')
 }

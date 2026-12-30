@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import UserOverviewPage from './pages/UserOverviewPage'
+import ProfilePage from './pages/ProfilePage'
 import '../styles/pushups/pushups-app.css'
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -46,6 +47,14 @@ function PushupsRoutes() {
         element={
           <RequireAuth>
             <UserOverviewPage />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <RequireAuth>
+            <ProfilePage />
           </RequireAuth>
         }
       />

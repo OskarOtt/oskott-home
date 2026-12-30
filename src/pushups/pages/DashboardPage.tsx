@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
 import TodayPanel from '../components/TodayPanel'
 import Leaderboard from '../components/Leaderboard'
 import InfoModal from '../components/InfoModal'
@@ -7,7 +8,7 @@ import { useAuth } from '../useAuth'
 import '../../styles/pushups/dashboard.css'
 
 function DashboardPage() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
   const [refreshKey, setRefreshKey] = useState(0)
   const [isInfoOpen, setIsInfoOpen] = useState(false)
 
@@ -32,9 +33,21 @@ function DashboardPage() {
             >
               info
             </button>
-            <button type="button" className="dashboard__logout" onClick={logout}>
-              Log out
-            </button>
+            <Link to="/pushups/profile" className="dashboard__profile-link" aria-label="Profile">
+              <svg
+                className="dashboard__profile-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+              </svg>
+            </Link>
           </div>
         </header>
 

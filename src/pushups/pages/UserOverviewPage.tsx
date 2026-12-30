@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import * as api from '../api'
 import type { UserOverviewDto } from '../api'
 import { formatDisplayDate } from '../dateUtils'
-import { useAuth } from '../useAuth'
 import YearView from '../components/YearView'
 import '../../styles/pushups/user-overview.css'
 
@@ -15,7 +14,6 @@ function UserOverviewPage() {
 }
 
 function UserOverviewContent({ username }: { username?: string }) {
-  const { user } = useAuth()
   const [overview, setOverview] = useState<UserOverviewDto | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -34,21 +32,6 @@ function UserOverviewContent({ username }: { username?: string }) {
       cancelled = true
     }
   }, [username])
-
-  const isOwnProfile = Boolean(user && username && user.username === username)
-
-  async function handleEdit(date: string, amount: number) {
-    const result = await api.putEntry(date, amount)
-    setOverview((prev) => {
-      if (!prev) return prev
-      const existing = prev.entries.find((entry) => entry.date === date)
-      const delta = result.amount - (existing?.amount ?? 0)
-      const entries = existing
-        ? prev.entries.map((entry) => (entry.date === date ? result : entry))
-        : [...prev.entries, result].sort((a, b) => a.date.localeCompare(b.date))
-      return { ...prev, entries, total: prev.total + delta }
-    })
-  }
 
   return (
     <div className="user-overview">
@@ -77,7 +60,7 @@ function UserOverviewContent({ username }: { username?: string }) {
             </p>
           </header>
 
-          <YearView entries={overview.entries} editable={isOwnProfile} onEdit={handleEdit} />
+          <YearView entries={overview.entries} />
 
           <h2 className="user-overview__entries-title">Entries</h2>
           {overview.entries.length === 0 && <p className="user-overview__status">No entries yet.</p>}
