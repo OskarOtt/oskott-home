@@ -39,6 +39,13 @@ function InfoModal({ onClose }: InfoModalProps) {
           <li>Hit the daily target to mark the day as completed.</li>
           <li>Check the leaderboard to see how you compare with everyone else doing the challenge.</li>
         </ol>
+
+        <p className="info-modal__footer">
+          Made by{' '}
+          <a href="https://oskott.com" target="_blank" rel="noopener noreferrer">
+            oskott
+          </a>
+        </p>
       </div>
     </div>
   )
