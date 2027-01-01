@@ -89,7 +89,11 @@ export async function refreshSession(): Promise<boolean> {
       method: 'POST',
       body: { refreshToken: tokens.refreshToken },
     })
-    setTokens({ ...response, user: tokens.user })
+    // Re-fetch the user (rather than reusing the cached copy) so fields added
+    // to /me after a session was first established (e.g. role) get picked up
+    // without requiring the user to log out and back in.
+    const user = await fetchCurrentUser(response.accessToken)
+    setTokens({ ...response, user })
     return true
   } catch {
     clearTokens()
