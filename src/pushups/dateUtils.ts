@@ -23,3 +23,8 @@ export function formatDisplayDate(isoDate: string): string {
   const date = new Date(year, month - 1, day)
   return date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })
 }
+
+/** Converts JS `Date.getDay()` (0=Sunday) to a Monday-first index (0=Monday..6=Sunday). */
+export function mondayFirstDayIndex(date: Date): number {
+  return (date.getDay() + 6) % 7
+}

@@ -1,0 +1,101 @@
+.month-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border-radius: 0.9rem;
+  background: #0f1115;
+  border: 1px solid #3a3f4b;
+}
+
+.month-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month-calendar__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f4f5f7;
+}
+
+.month-calendar__nav {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3a3f4b;
+  background: transparent;
+  color: #f4f5f7;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.month-calendar__nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.month-calendar__weekday-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.month-calendar__weekday-label {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #b3b8c2;
+}
+
+.month-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.month-calendar__cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #f4f5f7;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.month-calendar__cell:hover:not(:disabled) {
+  background: #242832;
+}
+
+.month-calendar__cell--outside {
+  color: #5a5f6b;
+}
+
+.month-calendar__cell--disabled {
+  color: #3a3f4b;
+  cursor: not-allowed;
+}
+
+.month-calendar__cell--selected {
+  background: #4272ff;
+  color: #fff;
+}
+
+.month-calendar__cell--has-entry::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3ddc84;
+}
+
+.month-calendar__cell--selected.month-calendar__cell--has-entry::after {
+  background: #fff;
+}

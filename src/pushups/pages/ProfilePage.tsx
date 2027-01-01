@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api'
-import { isChallengeStarted, todayLocalDateString } from '../dateUtils'
+import type { EntryDto } from '../api'
+import MonthCalendar from '../components/MonthCalendar'
+import { formatDisplayDate, isChallengeStarted, todayLocalDateString } from '../dateUtils'
 import { useAuth } from '../useAuth'
 import '../../styles/pushups/profile.css'
 
@@ -30,7 +32,32 @@ function ProfilePage() {
   const [entryError, setEntryError] = useState<string | null>(null)
   const [entrySaved, setEntrySaved] = useState(false)
 
+  const [entries, setEntries] = useState<EntryDto[]>([])
+
   const editingEnabled = isChallengeStarted()
+
+  useEffect(() => {
+    if (!editingEnabled || !user?.username) return
+    let cancelled = false
+    api
+      .getUserOverview(user.username)
+      .then((overview) => {
+        if (!cancelled) setEntries(overview.entries)
+      })
+      .catch(() => {
+        // Non-critical: the calendar still works without the "logged" indicator/lookup.
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [editingEnabled, user?.username])
+
+  const entriesByDate = useMemo(() => new Map(entries.map((entry) => [entry.date, entry])), [entries])
+  const datesWithEntries = useMemo(
+    () => new Set([...entriesByDate].filter(([, entry]) => entry.amount > 0).map(([date]) => date)),
+    [entriesByDate],
+  )
+  const selectedEntry = dateInput ? entriesByDate.get(dateInput) : undefined
 
   async function handleSaveName() {
     const trimmed = displayNameInput.trim()
@@ -78,13 +105,21 @@ function ProfilePage() {
     setIsSavingEntry(true)
     setEntryError(null)
     try {
-      await api.putEntry(dateInput, parsedAmount)
+      const saved = await api.putEntry(dateInput, parsedAmount)
       setEntrySaved(true)
+      setEntries((prev) => [...prev.filter((entry) => entry.date !== saved.date), saved])
     } catch (err) {
       setEntryError(err instanceof Error ? err.message : 'Failed to save')
     } finally {
       setIsSavingEntry(false)
     }
+  }
+
+  function handleSelectDate(date: string) {
+    setDateInput(date)
+    setAmountInput(String(entriesByDate.get(date)?.amount ?? ''))
+    setEntrySaved(false)
+    setEntryError(null)
   }
 
   return (
@@ -134,21 +169,25 @@ function ProfilePage() {
 
         {editingEnabled ? (
           <>
-            <label className="profile__field" htmlFor="profile-entry-date">
-              Date
-            </label>
-            <input
-              id="profile-entry-date"
-              type="date"
-              className="profile__input"
+            <span className="profile__field">Date</span>
+            <MonthCalendar
+              value={dateInput}
               min={CHALLENGE_YEAR_START}
               max={maxEditableDate()}
-              value={dateInput}
-              onChange={(e) => {
-                setDateInput(e.target.value)
-                setEntrySaved(false)
-              }}
+              navMin={CHALLENGE_YEAR_START}
+              navMax={CHALLENGE_YEAR_END}
+              datesWithEntries={datesWithEntries}
+              onSelect={handleSelectDate}
             />
+
+            {dateInput && (
+              <p className="profile__logged-summary">
+                {formatDisplayDate(dateInput)}:{' '}
+                {selectedEntry && selectedEntry.amount > 0
+                  ? `${selectedEntry.amount} pushup${selectedEntry.amount === 1 ? '' : 's'} logged.`
+                  : 'No pushups logged yet.'}
+              </p>
+            )}
 
             <label className="profile__field" htmlFor="profile-entry-amount">
               Pushups done

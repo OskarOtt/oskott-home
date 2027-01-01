@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { EntryDto } from '../api'
-import { formatDisplayDate, toLocalDateString, todayLocalDateString } from '../dateUtils'
+import { formatDisplayDate, mondayFirstDayIndex, toLocalDateString, todayLocalDateString } from '../dateUtils'
 import '../../styles/pushups/year-view.css'
 
 type DayCell = {
@@ -14,11 +14,6 @@ type DayCell = {
 }
 
 const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-
-/** Converts JS `Date.getDay()` (0=Sunday) to a Monday-first index (0=Monday..6=Sunday). */
-function mondayFirstDayIndex(date: Date): number {
-  return (date.getDay() + 6) % 7
-}
 
 /**
  * Builds a flat, week-major list of day cells covering `year`, padded out to full
