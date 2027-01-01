@@ -107,6 +107,13 @@
   font-size: 0.9rem;
 }
 
+.profile__admin-link {
+  color: #88a3ff;
+  font-size: 0.95rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
 .profile__logout {
   padding: 0.75rem 0.9rem;
   font-size: 0.95rem;

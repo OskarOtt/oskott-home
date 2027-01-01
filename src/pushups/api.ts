@@ -34,6 +34,7 @@ type AuthResponseDto = {
 type MeDto = {
   username: string
   displayName: string
+  role: 'USER' | 'ADMIN'
 }
 
 export class ApiError extends Error {
@@ -117,7 +118,7 @@ async function authRequest<T>(path: string, options: { method?: string; body?: u
 
 async function fetchCurrentUser(accessToken: string): Promise<StoredUser> {
   const me = await request<MeDto>('/me', { accessToken })
-  return { username: me.username, displayName: me.displayName }
+  return { username: me.username, displayName: me.displayName, role: me.role }
 }
 
 export async function register(input: {
@@ -150,6 +151,7 @@ export function updateDisplayName(displayName: string): Promise<StoredUser> {
   return authRequest<MeDto>('/me', { method: 'PATCH', body: { displayName } }).then((me) => ({
     username: me.username,
     displayName: me.displayName,
+    role: me.role,
   }))
 }
 
@@ -167,4 +169,25 @@ export function getLeaderboard(): Promise<LeaderboardEntryDto[]> {
 
 export function getUserOverview(username: string): Promise<UserOverviewDto> {
   return authRequest<UserOverviewDto>(`/pushups/users/${encodeURIComponent(username)}`)
+}
+
+export type AdminUserDto = {
+  id: number
+  username: string
+  displayName: string
+}
+
+export function getUsers(): Promise<AdminUserDto[]> {
+  return authRequest<AdminUserDto[]>('/admin/users')
+}
+
+export function generatePasswordResetLink(username: string): Promise<{ resetLink: string }> {
+  return authRequest<{ resetLink: string }>(`/admin/users/${encodeURIComponent(username)}/password-reset-links`, {
+    method: 'POST',
+  })
+}
+
+/** Unauthenticated: the user setting a new password via a reset link isn't signed in. */
+export function resetPassword(token: string, newPassword: string): Promise<void> {
+  return request<void>('/auth/reset-password', { method: 'POST', body: { token, newPassword } })
 }

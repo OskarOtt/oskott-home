@@ -10,6 +10,7 @@ const STORAGE_KEY = 'pushups.auth'
 export type StoredUser = {
   username: string
   displayName: string
+  role: 'USER' | 'ADMIN'
 }
 
 export type AuthTokens = {

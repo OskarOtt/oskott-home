@@ -227,6 +227,15 @@ function ProfilePage() {
         )}
       </section>
 
+      {user?.role === 'ADMIN' && (
+        <section className="profile__section">
+          <h2 className="profile__section-title">Admin</h2>
+          <Link to="/pushups/admin/password-reset" className="profile__admin-link">
+            Password reset →
+          </Link>
+        </section>
+      )}
+
       <button type="button" className="profile__logout" onClick={logout}>
         Log out
       </button>
